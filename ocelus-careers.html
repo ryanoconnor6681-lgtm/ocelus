@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers — Ocelus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Freight+Display+Pro:ital,wght@0,300;0,400;1,300;1,400&family=Suisse+Int%27l:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f3ec;
+    --warm-white: #faf8f4;
+    --ink: #1c1a16;
+    --ink-muted: #5a5650;
+    --ink-faint: #9c9488;
+    --amber: #c4853a;
+    --amber-light: #e8c98a;
+    --amber-faint: #f5ecd8;
+    --green-deep: #3a5c3a;
+    --green-mid: #6b8c5a;
+    --border: #ddd8ce;
+    --border-light: #ede9e2;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter', 'Helvetica Neue', sans-serif;
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--cream);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 48px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--ink);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a.active { color: var(--ink); }
+
+  /* HEADER */
+  .page-header {
+    padding: 140px 48px 72px;
+    border-bottom: 0.5px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: end;
+  }
+
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 20px;
+  }
+
+  .page-header h1 {
+    font-family: 'EB Garamond', serif;
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+
+  .page-header h1 em {
+    font-style: italic;
+    color: var(--ink-muted);
+  }
+
+  .header-right {
+    padding-bottom: 8px;
+  }
+
+  .header-philosophy {
+    font-family: 'EB Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .header-sub {
+    font-size: 14px;
+    color: var(--ink-faint);
+    line-height: 1.8;
+    max-width: 380px;
+  }
+
+  /* FILTER BAR */
+  .filter-bar {
+    padding: 24px 48px;
+    border-bottom: 0.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-right: 12px;
+  }
+
+  .filter-btn {
+    font-size: 12px;
+    padding: 6px 16px;
+    border: 0.5px solid var(--border);
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    border-radius: 2px;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+
+  .role-count {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ROLE LIST */
+  .roles-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px 120px;
+  }
+
+  .role-card {
+    border-bottom: 0.5px solid var(--border-light);
+    padding: 0;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+
+  .role-summary {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 24px;
+    align-items: center;
+    padding: 32px 0;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .role-summary:hover .role-title { color: var(--amber); }
+
+  .role-dept {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 6px;
+  }
+
+  .role-title {
+    font-family: 'EB Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--ink);
+    transition: color 0.2s;
+    line-height: 1.2;
+  }
+
+  .role-meta {
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .role-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .role-salary {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .expand-icon {
+    width: 28px;
+    height: 28px;
+    border: 0.5px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--ink-muted);
+    transition: transform 0.3s, background 0.2s;
+    flex-shrink: 0;
+  }
+
+  .role-card.open .expand-icon {
+    transform: rotate(45deg);
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+
+  /* EXPANDED DETAIL */
+  .role-detail {
+    display: none;
+    padding: 0 0 40px;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .role-card.open .role-detail { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .detail-lede {
+    font-family: 'EB Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 0.5px solid var(--border-light);
+  }
+
+  .detail-section {
+    margin-bottom: 28px;
+  }
+
+  .detail-section h4 {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 14px;
+  }
+
+  .detail-section p, .detail-section li {
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.8;
+    margin-bottom: 8px;
+  }
+
+  .detail-section ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .detail-section ul li::before {
+    content: '—';
+    margin-right: 10px;
+    color: var(--ink-faint);
+  }
+
+  .sidebar-card {
+    background: var(--warm-white);
+    border: 0.5px solid var(--border);
+    padding: 28px;
+  }
+
+  .sidebar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 12px 0;
+    border-bottom: 0.5px solid var(--border-light);
+    font-size: 13px;
+  }
+
+  .sidebar-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .sidebar-row .key {
+    color: var(--ink-faint);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .sidebar-row .val {
+    color: var(--ink);
+    font-weight: 400;
+    text-align: right;
+    max-width: 200px;
+  }
+
+  .apply-btn {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+    padding: 14px 24px;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .apply-btn:hover { background: #3a3830; }
+
+  .apply-note {
+    font-size: 11px;
+    color: var(--ink-faint);
+    text-align: center;
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  /* DEPT BADGE */
+  .dept-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+  }
+
+  .badge-muse { background: #f0ebe0; color: #854F0B; }
+  .badge-ops { background: #e6f1fb; color: #185FA5; }
+  .badge-orchard { background: #eaf3de; color: #3B6D11; }
+  .badge-lyra { background: #f5ecd8; color: #633806; }
+  .badge-systems { background: #ede8dc; color: #5F5E5A; }
+  .badge-leadership { background: #f0e8f5; color: #534AB7; }
+
+  /* ── EASTER EGG: LAUNDROMAT CLIP ── */
+  .run-ref {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    cursor: default;
+    border: none;
+    background: none;
+    padding: 0;
+    font-weight: 300;
+    transition: color 0.2s;
+    text-decoration: none;
+    display: inline;
+  }
+  .run-ref:hover {
+    color: var(--amber);
+    cursor: pointer;
+  }
+
+  .clip-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(10, 8, 4, 0.96);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .clip-overlay.open {
+    display: flex;
+    animation: clipIn 0.35s ease;
+  }
+  @keyframes clipIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .clip-console {
+    width: min(680px, 92vw);
+    background: #0e0b06;
+    border: 0.5px solid rgba(200, 185, 150, 0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  /* scanline effect over the clip image */
+  .clip-console::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(0,0,0,0.08) 3px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 3;
+  }
+  .clip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: rgba(243, 237, 227, 0.04);
+    border-bottom: 0.5px solid rgba(200, 185, 150, 0.12);
+    position: relative;
+    z-index: 4;
+  }
+  .clip-header-id {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(200, 185, 150, 0.5);
+  }
+  .clip-header-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(130, 184, 130, 0.7);
+  }
+  .clip-header-status::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #82b882;
+    display: inline-block;
+  }
+  .clip-close {
+    background: none;
+    border: none;
+    color: rgba(200, 185, 150, 0.3);
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0;
+    transition: color 0.2s;
+  }
+  .clip-close:hover { color: rgba(200, 185, 150, 0.8); }
+  .clip-image-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #0a0705;
+    overflow: hidden;
+  }
+  .clip-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.88;
+    filter: saturate(0.6) brightness(0.9) sepia(0.15);
+    display: block;
+  }
+  /* placeholder shown when no image loaded yet */
+  .clip-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .clip-placeholder-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(200, 185, 150, 0.2);
+  }
+  /* heat map overlay bottom-left */
+  .clip-heatmap {
+    position: absolute;
+    bottom: 10px;
+    left: 12px;
+    z-index: 2;
+    display: flex;
+    gap: 3px;
+    align-items: flex-end;
+  }
+  .hm-bar {
+    width: 4px;
+    background: linear-gradient(to top, rgba(176,120,48,0.8), rgba(176,120,48,0.2));
+    border-radius: 1px;
+  }
+  /* utility readout bottom-right */
+  .clip-util {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    z-index: 2;
+    text-align: right;
+  }
+  .clip-util span {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    color: rgba(200, 185, 150, 0.4);
+    line-height: 1.8;
+  }
+  .clip-notes {
+    padding: 20px 20px 24px;
+    position: relative;
+    z-index: 4;
+  }
+  .clip-note-line {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: rgba(200, 185, 150, 0.45);
+    line-height: 2;
+    display: block;
+  }
+  .clip-note-line.hi {
+    color: rgba(200, 185, 150, 0.8);
+  }
+  .clip-note-line em {
+    font-style: italic;
+    color: rgba(200, 185, 150, 0.55);
+  }
+  .clip-footer {
+    padding: 12px 20px;
+    border-top: 0.5px solid rgba(200, 185, 150, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .clip-footer-op {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(200, 185, 150, 0.2);
+  }
+  .clip-footer-decision {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(130, 184, 130, 0.5);
+  }
+  .clip-caption {
+    margin-top: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-align: center;
+    color: rgba(200, 185, 150, 0.2);
+    text-transform: uppercase;
+  }
+    background: var(--amber-faint);
+    border-top: 0.5px solid var(--amber-light);
+    padding: 48px;
+    text-align: center;
+  }
+
+  .bottom-note p {
+    font-family: 'EB Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+
+  .bottom-note span {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer .creed {
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--ink-faint);
+  }
+
+  footer .contact {
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-family: 'DM Mono', monospace;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Ocelus</a>
+  <ul class="nav-links">
+    <li><a href="#">Work</a></li>
+    <li><a href="#">From the runs</a></li>
+    <li><a href="#">System status</a></li>
+    <li><a href="#" class="active">Careers</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div>
+    <p class="header-eyebrow">Careers — San Francisco</p>
+    <h1>The people<br>who tend <em>the rooms.</em></h1>
+  </div>
+  <div class="header-right">
+    <p class="header-philosophy">"You don't code behavior.<br>You code the room."</p>
+    <p class="header-sub">Ocelus runs large-scale world simulations. We don't need people who watch graphs. We need people who can sense when a run is flattening or about to bloom — who notice more than noise.<br><br>All roles are based in San Francisco. Most require working on-site.</p>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">Department</span>
+  <button class="filter-btn active" onclick="filterRoles('all', this)">All</button>
+  <button class="filter-btn" onclick="filterRoles('ops', this)">Ops</button>
+  <button class="filter-btn" onclick="filterRoles('muse', this)">Muse</button>
+  <button class="filter-btn" onclick="filterRoles('orchard', this)">Orchard</button>
+  <button class="filter-btn" onclick="filterRoles('lyra', this)">Lyra</button>
+  <button class="filter-btn" onclick="filterRoles('systems', this)">Systems</button>
+  <button class="filter-btn" onclick="filterRoles('leadership', this)">Leadership</button>
+  <span class="role-count" id="role-count">7 open roles</span>
+</div>
+
+<div class="roles-container">
+
+  <!-- ROLE 1: Simulation Systems Operator -->
+  <div class="role-card" data-dept="ops">
+    <div class="role-summary" onclick="toggleRole(this)">
+      <div>
+        <div class="role-dept">Operations</div>
+        <div class="role-title">Simulation Systems Operator</div>
+      </div>
+      <div class="role-meta">Full-time</div>
+      <div class="role-salary">$195,000 – $245,000</div>
+      <div class="expand-icon">+</div>
+    </div>
+    <div class="role-detail">
+      <div class="detail-grid">
+        <div>
+          <p class="detail-lede">You will monitor systems running at scale. You will decide which ones have earned continued existence. Decisions are final.</p>
+          <div class="detail-section">
+            <h4>About the role</h4>
+            <p>Simulation Systems Operators are the floor-level stewards of Ocelus's world infrastructure. You watch runs — not graphs. You develop a feel for when a world is teaching and when it has gone flat. You maintain the ledger. You retire runs with care.</p>
+            <p>This is not a passive monitoring role. Operators at Ocelus are trained to sense the quality of a simulation's output: whether its agents are still generating novel behavior, whether the cultural density is increasing or collapsing, whether the run is worth the heat it costs. You will be wrong sometimes. You log why.</p>
+            <p>The ops floor runs continuously. You will work in 12-hour rotations with a team of 6–8. The ceiling is high; the air smells like new carpet and coolant. You will learn to love it or you won't last.</p>
+          </div>
+          <div class="detail-section">
+            <h4>What you'll do</h4>
+            <ul>
+              <li>Monitor active simulation runs across assigned grid sections, tracking utility scores, clarity levels, and behavioral emergence metrics</li>
+              <li>Make retire-or-continue decisions on runs approaching the Line, logging rationale in the shared ledger</li>
+              <li>Flag anomalies, cultural residue events, and frame-contact incidents for specialist review</li>
+              <li>Coordinate with Orchard team on harvest candidates — patterns exhibiting cross-run replication potential</li>
+              <li>Execute demand-response retirement windows during grid events, typically 17:45–18:15 daily</li>
+              <li>Maintain per-run documentation: spin date, clarity history, utility trend, retire reason</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Current active runs</h4>
+            <p style="font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.06em;color:var(--ink-faint);line-height:2.2;">
+              A-12 · stable &nbsp;·&nbsp; A-44 · stable &nbsp;·&nbsp; A-71 · <button class="run-ref" onclick="openClip(event)">stable</button> &nbsp;·&nbsp; A-88 · retired &nbsp;·&nbsp; A-103 · observation
+            </p>
+            <p style="font-size:13px;color:var(--ink-faint);margin-top:8px;">Operators are assigned 4–6 active runs at any time.</p>
+          </div>
+          <div class="detail-section">
+            <h4>What we're looking for</h4>
+            <ul>
+              <li>Background in systems thinking, simulation design, game design, environmental modeling, architecture, or related field — or demonstrable equivalent experience</li>
+              <li>Comfort with ambiguity and irreversible decisions under conditions of incomplete information</li>
+              <li>High pattern sensitivity: the ability to notice when something has changed before the metrics confirm it</li>
+              <li>Low tolerance for self-deception. You will see things in the runs. We need you to report what's there, not what you want to be there</li>
+              <li>Willingness to work on-site, five days per week, in rotation</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Nice to have</h4>
+            <ul>
+              <li>Prior experience with BIM software, procedural world generation, or agent-based modeling</li>
+              <li>Fluency reading heat maps and behavioral density visualizations</li>
+              <li>You've built something — a game, a simulation, an installation — and watched it develop its own logic</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="sidebar-card">
+            <div class="dept-badge badge-ops">Operations / Ops Floor</div>
+            <div class="sidebar-row"><span class="key">Location</span><span class="val">Mission District, San Francisco</span></div>
+            <div class="sidebar-row"><span class="key">Type</span><span class="val">Full-time, on-site</span></div>
+            <div class="sidebar-row"><span class="key">Level</span><span class="val">Individual contributor</span></div>
+            <div class="sidebar-row"><span class="key">Salary</span><span class="val">$195,000 – $245,000 base</span></div>
+            <div class="sidebar-row"><span class="key">Equity</span><span class="val">0.03% – 0.07%</span></div>
+            <div class="sidebar-row"><span class="key">Benefits</span><span class="val">Health, dental, vision. Rec showers on-site. Quiet Hour observed.</span></div>
+            <div class="sidebar-row"><span class="key">Reports to</span><span class="val">Director of Operations</span></div>
+            <a href="/cdn-cgi/l/email-protection#adc2dddeedc2cec8c1d8de83cec292ded8cfc7c8ced990ecddddc1c4ceccd9c4c2c38d4f2d398dfec4c0d8c1ccd9c4c2c38dfed4ded9c8c0de8de2ddc8dfccd9c2df" class="apply-btn">Apply for this role</a>
+            <p class="apply-note">Send a resume and a brief note — what did you last watch carefully, and why?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLE 2: Cultural Residue Analyst, Muse -->
+  <div class="role-card" data-dept="muse">
+    <div class="role-summary" onclick="toggleRole(this)">
+      <div>
+        <div class="role-dept">Muse / Cantor</div>
+        <div class="role-title">Cultural Residue Analyst</div>
+      </div>
+      <div class="role-meta">Full-time</div>
+      <div class="role-salary">$215,000 – $268,000</div>
+      <div class="expand-icon">+</div>
+    </div>
+    <div class="role-detail">
+      <div class="detail-grid">
+        <div>
+          <p class="detail-lede">Emergent culture is the signal no one programmed for. You tend it. You decide what survives the frame.</p>
+          <div class="detail-section">
+            <h4>About the role</h4>
+            <p>Muse is the glassed-in row of rooms on Floor 5 where emergent culture appears inside simulations — sometimes, mysteriously, outside them too. We call it cultural residue: songs, games, half-traditions, rituals without rulebooks. These are signals the system wasn't programmed to produce.</p>
+            <p>Cultural Residue Analysts are responsible for detecting, documenting, and evaluating these events. You are not a researcher in the academic sense — you are a witness with judgment. You determine whether a cultural emergence is noise, artifact, or signal worth harvesting. You build the taxonomy. You write the notes that outlast the run.</p>
+            <p>Muse is small. There are currently four analysts. The role requires a particular temperament: you must be rigorous without being reductive. The things that matter most in this work don't fit neatly into a utility score.</p>
+          </div>
+          <div class="detail-section">
+            <h4>What you'll do</h4>
+            <ul>
+              <li>Monitor designated runs for emergent cultural events: spontaneous language formation, shared ritual, inter-agent creative behavior, transmission patterns</li>
+              <li>Classify and document residue events in the Muse archive, flagging cross-run recurrences for pattern analysis</li>
+              <li>Collaborate with Orchard to identify cultural patterns with cross-application potential outside the simulation</li>
+              <li>Write clear, precise event reports — you are the primary record of things that have no other record</li>
+              <li>Present findings to the broader team in biweekly residue reviews</li>
+              <li>Contribute to the development of evaluation criteria for what constitutes a meaningful emergence versus convergence noise</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>What we're looking for</h4>
+            <ul>
+              <li>Background in cultural anthropology, ethnomusicology, folklore, linguistics, theater, or related fields — or equivalent depth of attention to how meaning forms and spreads</li>
+              <li>High tolerance for events that resist categorization — and genuine curiosity about them rather than frustration</li>
+              <li>Exceptional written documentation skills. Precision in language is non-negotiable here</li>
+              <li>Comfort working in a small, quiet, specialized team. Muse does not move fast. It moves carefully</li>
+              <li>Low ego about attribution. The work you document will go into systems you won't get credit for</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="sidebar-card">
+            <div class="dept-badge badge-muse">Muse / Cantor · Floor 5</div>
+            <div class="sidebar-row"><span class="key">Location</span><span class="val">Mission District, San Francisco</span></div>
+            <div class="sidebar-row"><span class="key">Type</span><span class="val">Full-time, on-site</span></div>
+            <div class="sidebar-row"><span class="key">Level</span><span class="val">Mid-level</span></div>
+            <div class="sidebar-row"><span class="key">Salary</span><span class="val">$215,000 – $268,000 base</span></div>
+            <div class="sidebar-row"><span class="key">Equity</span><span class="val">0.04% – 0.09%</span></div>
+            <div class="sidebar-row"><span class="key">Reports to</span><span class="val">VP, Emerging Culture Mining</span></div>
+            <div class="sidebar-row"><span class="key">Team size</span><span class="val">4 analysts + 1 VP</span></div>
+            <a href="/cdn-cgi/l/email-protection#2b445b586b44484e475e5805484414585e49414e485f166a5b5b4742484a5f4244450bc9abbf0b685e475f5e594a470b794e58424f5e4e0b6a454a4752585f" class="apply-btn">Apply for this role</a>
+            <p class="apply-note">Include a short piece of writing — describe something you noticed that no one else seemed to.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLE 3: VP Emerging Culture Mining -->
+  <div class="role-card" data-dept="leadership">
+    <div class="role-summary" onclick="toggleRole(this)">
+      <div>
+        <div class="role-dept">Leadership · Muse</div>
+        <div class="role-title">VP, Emerging Culture Mining</div>
+      </div>
+      <div class="role-meta">Full-time</div>
+      <div class="role-salary">$420,000 – $520,000</div>
+      <div class="expand-icon">+</div>
+    </div>
+    <div class="role-detail">
+      <div class="detail-grid">
+        <div>
+          <p class="detail-lede">You will lead the function that watches for the things no one designed. The most important work at Ocelus is often the hardest to explain.</p>
+          <div class="detail-section">
+            <h4>About the role</h4>
+            <p>Muse operates at the intersection of simulation science and cultural observation. The VP of Emerging Culture Mining is responsible for the entire function: the analysts, the archive, the evaluation criteria, and the translation of residue events into actionable findings for Orchard, Lyra, and the executive team.</p>
+            <p>This is a leadership role that requires genuine intellectual authority. You will be asked to justify the value of things that don't show up cleanly in a utility score. You need to be fluent in both the language of the runs and the language of the boardroom — and you need to know when to use which one.</p>
+            <p>You will report directly to the founder. You will sit in on Model reviews. You will be the person who says: this matters, before anyone else knows why.</p>
+          </div>
+          <div class="detail-section">
+            <h4>What you'll do</h4>
+            <ul>
+              <li>Lead and develop a team of 4 Cultural Residue Analysts; define the function's methodology and evaluation standards</li>
+              <li>Own the Muse archive: the institutional record of every significant cultural emergence across Ocelus's simulation history</li>
+              <li>Partner with Orchard to identify cultural patterns with harvest potential; attend cross-departmental harvest reviews</li>
+              <li>Present cultural emergence findings to the executive team on a monthly cadence</li>
+              <li>Build external relationships with researchers, artists, and institutions working at the edge of what emergence means</li>
+              <li>Define what "meaningful" means in the context of simulated culture — and hold the team to it</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>What we're looking for</h4>
+            <ul>
+              <li>10+ years of experience at the intersection of culture, technology, and systems — in academia, media, design, or adjacent fields</li>
+              <li>Demonstrated ability to lead small, specialized, high-trust teams</li>
+              <li>Track record of surfacing insights that others missed, then convincing institutions to act on them</li>
+              <li>Deep familiarity with how meaning forms: cultural theory, narrative structure, anthropology, or equivalent lived practice</li>
+              <li>The ability to hold ambiguity with patience — and eventually resolve it into something useful</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="sidebar-card">
+            <div class="dept-badge badge-leadership">Leadership · Floor 5</div>
+            <div class="sidebar-row"><span class="key">Location</span><span class="val">Mission District, San Francisco</span></div>
+            <div class="sidebar-row"><span class="key">Type</span><span class="val">Full-time, on-site</span></div>
+            <div class="sidebar-row"><span class="key">Level</span><span class="val">Vice President</span></div>
+            <div class="sidebar-row"><span class="key">Salary</span><span class="val">$420,000 – $520,000 base</span></div>
+            <div class="sidebar-row"><span class="key">Equity</span><span class="val">0.18% – 0.38%</span></div>
+            <div class="sidebar-row"><span class="key">Reports to</span><span class="val">Founder / CEO</span></div>
+            <a href="/cdn-cgi/l/email-protection#c6a9b6b586a9a5a3aab3b5e8a5a9f9b5b3a4aca3a5b2fb87b6b6aaafa5a7b2afa9a8e6244652e69096e683aba3b4a1afa8a1e685b3aab2b3b4a3e68bafa8afa8a1" class="apply-btn">Apply for this role</a>
+            <p class="apply-note">We are not running a formal process. If this is you, write to us directly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLE 4: Harvest Steward, Orchard -->
+  <div class="role-card" data-dept="orchard">
+    <div class="role-summary" onclick="toggleRole(this)">
+      <div>
+        <div class="role-dept">Orchard</div>
+        <div class="role-title">Harvest Steward</div>
+      </div>
+      <div class="role-meta">Full-time</div>
+      <div class="role-salary">$235,000 – $295,000</div>
+      <div class="expand-icon">+</div>
+    </div>
+    <div class="role-detail">
+      <div class="detail-grid">
+        <div>
+          <p class="detail-lede">Patterns from the runs don't travel alone. You decide which ones hold outside the frame — and what they need to survive the translation.</p>
+          <div class="detail-section">
+            <h4>About the role</h4>
+            <p>Orchard is where simulated patterns become usable knowledge. Harvest Stewards are responsible for the critical evaluation and translation process: identifying which behaviors, structures, or discoveries from active runs have cross-application potential in the real world, and shepherding them through the validation pipeline.</p>
+            <p>This work requires a rare combination of skills: scientific rigor, systems intuition, and a genuine tolerance for the strangeness of what the runs produce. Some harvests are logistical — a new data organization method, a queue-flow model. Some are stranger. All of them require a steward who can hold the original finding intact while testing whether it survives contact with reality.</p>
+          </div>
+          <div class="detail-section">
+            <h4>What you'll do</h4>
+            <ul>
+              <li>Review harvest candidates flagged by Ops, evaluating cross-run replication count and real-world applicability</li>
+              <li>Design and run validation studies for high-priority harvest candidates in partnership with Clover (wet lab) or external research partners</li>
+              <li>Maintain the Orchard ledger: every harvest candidate, its status, and the reasoning behind accept/defer/archive decisions</li>
+              <li>Brief leadership and external partners on harvest pipeline status; contribute to patent documentation for applicable findings</li>
+              <li>Collaborate with Lyra on civic-applicable harvests; with Muse on culturally significant ones</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>What we're looking for</h4>
+            <ul>
+              <li>Background in research methodology, applied science, translational medicine, or complex systems — with demonstrated ability to evaluate the generalizability of findings</li>
+              <li>Strong epistemic hygiene: you know the difference between a pattern and a proof, and you hold that line</li>
+              <li>Collaborative and precise written communication — you will write things that will be read by people who don't share your context</li>
+              <li>Curiosity about what the simulations are actually producing, not just whether it meets a threshold</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="sidebar-card">
+            <div class="dept-badge badge-orchard">Orchard · Floor 4</div>
+            <div class="sidebar-row"><span class="key">Location</span><span class="val">Mission District, San Francisco</span></div>
+            <div class="sidebar-row"><span class="key">Type</span><span class="val">Full-time, hybrid</span></div>
+            <div class="sidebar-row"><span class="key">Level</span><span class="val">Senior individual contributor</span></div>
+            <div class="sidebar-row"><span class="key">Salary</span><span class="val">$235,000 – $295,000 base</span></div>
+            <div class="sidebar-row"><span class="key">Equity</span><span class="val">0.04% – 0.10%</span></div>
+            <div class="sidebar-row"><span class="key">Reports to</span><span class="val">Director, Orchard</span></div>
+            <a href="/cdn-cgi/l/email-protection#c1aeb1b281aea2a4adb4b2efa2aefeb2b4a3aba4a2b5fc80b1b1ada8a2a0b5a8aeafe1234155e189a0b3b7a4b2b5e192b5a4b6a0b3a5" class="apply-btn">Apply for this role</a>
+            <p class="apply-note">Resume + a brief description of a finding you had to fight for.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLE 5: Civic Flow Coordinator, Lyra -->
+  <div class="role-card" data-dept="lyra">
+    <div class="role-summary" onclick="toggleRole(this)">
+      <div>
+        <div class="role-dept">Lyra</div>
+        <div class="role-title">Civic Flow Coordinator</div>
+      </div>
+      <div class="role-meta">Full-time</div>
+      <div class="role-salary">$205,000 – $258,000</div>
+      <div class="expand-icon">+</div>
+    </div>
+    <div class="role-detail">
+      <div class="detail-grid">
+        <div>
+          <p class="detail-lede">The model learned how a block moves. You translate that to the people who live on it.</p>
+          <div class="detail-section">
+            <h4>About the role</h4>
+            <p>Lyra is Ocelus's civic infrastructure division — the team responsible for applying simulation-derived models to real urban systems: transit, pedestrian flow, energy routing, food access, public space design. Civic Flow Coordinators sit at the boundary between the runs and the city, translating what the model learned into language, proposals, and pilots that cities and municipalities can actually use.</p>
+            <p>This is not a purely technical role. You will spend significant time in the field: in city planning offices, at community meetings, walking the blocks where the model is already quietly operating. You need to understand what the simulation produced and be genuinely curious about the people it's supposed to serve.</p>
+          </div>
+          <div class="detail-section">
+            <h4>What you'll do</h4>
+            <ul>
+              <li>Manage a portfolio of 2–4 active city partnerships, coordinating data sharing, pilot design, and outcome reporting</li>
+              <li>Translate Lyra model outputs into clear implementation briefs for city agencies and infrastructure operators</li>
+              <li>Conduct field observation in pilot zones — you will walk the blocks, talk to the people, and bring back what the data misses</li>
+              <li>Collaborate with Orchard to identify Lyra-applicable harvests; evaluate civic relevance of incoming findings</li>
+              <li>Write public-facing summaries of pilot outcomes for city stakeholders and, occasionally, press</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>What we're looking for</h4>
+            <ul>
+              <li>Background in urban planning, civil engineering, public policy, architecture, or community organizing</li>
+              <li>Experience working with municipal governments or public infrastructure agencies — you understand how cities actually make decisions</li>
+              <li>Strong writing for non-technical audiences; ability to make a data finding feel like a story about a neighborhood</li>
+              <li>Comfort moving between quantitative analysis and qualitative observation in the same workday</li>
+              <li>Bay Area knowledge a significant advantage</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="sidebar-card">
+            <div class="dept-badge badge-lyra">Lyra · Floor 3</div>
+            <div class="sidebar-row"><span class="key">Location</span><span class="val">Mission District, San Francisco</span></div>
+            <div class="sidebar-row"><span class="key">Type</span><span class="val">Full-time, hybrid + field</span></div>
+            <div class="sidebar-row"><span class="key">Level</span><span class="val">Mid-level</span></div>
+            <div class="sidebar-row"><span class="key">Salary</span><span class="val">$205,000 – $258,000 base</span></div>
+            <div class="sidebar-row"><span class="key">Equity</span><span class="val">0.03% – 0.07%</span></div>
+            <div class="sidebar-row"><span class="key">Reports to</span><span class="val">Director, Lyra</span></div>
+            <a href="/cdn-cgi/l/email-protection#7a150a093a15191f160f0954191545090f18101f190e473b0a0a1613191b0e1315145a98faee5a39130c13195a3c16150d5a391515081e13141b0e1508" class="apply-btn">Apply for this role</a>
+            <p class="apply-note">Resume + a note about a city system you think works, and why.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLE 6: Thermal Systems Technician -->
+  <div class="role-card" data-dept="systems">
+    <div class="role-summary" onclick="toggleRole(this)">
+      <div>
+        <div class="role-dept">Systems / Compute</div>
+        <div class="role-title">Thermal Systems Technician</div>
+      </div>
+      <div class="role-meta">Full-time</div>
+      <div class="role-salary">$168,000 – $210,000</div>
+      <div class="expand-icon">+</div>
+    </div>
+    <div class="role-detail">
+      <div class="detail-grid">
+        <div>
+          <p class="detail-lede">We run cool. Immersion tanks, heat reused to the rec showers and district loops. You keep the heat in its lane.</p>
+          <div class="detail-section">
+            <h4>About the role</h4>
+            <p>Ocelus's compute infrastructure runs on immersion cooling — server sleds submerged in liquid, fans off, waste heat recovered and redistributed to the building's rec showers, the district heating loop, and the rooftop greenhouse. The Thermal Systems Technician is responsible for the physical integrity of this system: the pumps, the tanks, the heat exchangers, the demand-response protocols that allow us to participate in the city's grid.</p>
+            <p>This is hands-on infrastructure work. You will be in the basement. You will smell coolant. You will also be responsible for a system that directly enables what happens on every floor above you, and you will know it.</p>
+          </div>
+          <div class="detail-section">
+            <h4>What you'll do</h4>
+            <ul>
+              <li>Maintain and monitor immersion cooling tanks, pump systems, and heat exchanger infrastructure across the compute floor</li>
+              <li>Execute and log demand-response curtailment windows, coordinating with Ops on run retirement schedules</li>
+              <li>Manage heat reuse routing: showers, district loop, greenhouse — daily confirmation that the loop is clean and accountable</li>
+              <li>Respond to thermal anomalies and system alerts; escalate when the situation warrants</li>
+              <li>Maintain the lobby curve display — the public-facing energy output graph. It is a promise. Keep it accurate.</li>
+              <li>Work with external vendors on maintenance windows and system upgrades</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>What we're looking for</h4>
+            <ul>
+              <li>Background in HVAC, data center operations, industrial cooling systems, or building engineering</li>
+              <li>Comfortable working in a basement infrastructure environment — rotating schedule, some overnight coverage</li>
+              <li>Strong documentation practice. The thermal log is a record; treat it like one</li>
+              <li>Genuine interest in the problem of compute heat as a civic resource, not just a waste stream</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="sidebar-card">
+            <div class="dept-badge badge-systems">Systems · Basement</div>
+            <div class="sidebar-row"><span class="key">Location</span><span class="val">Mission District, San Francisco</span></div>
+            <div class="sidebar-row"><span class="key">Type</span><span class="val">Full-time, on-site</span></div>
+            <div class="sidebar-row"><span class="key">Level</span><span class="val">Individual contributor</span></div>
+            <div class="sidebar-row"><span class="key">Salary</span><span class="val">$168,000 – $210,000 base</span></div>
+            <div class="sidebar-row"><span class="key">Equity</span><span class="val">0.02% – 0.05%</span></div>
+            <div class="sidebar-row"><span class="key">Reports to</span><span class="val">Director, Infrastructure</span></div>
+            <a href="/cdn-cgi/l/email-protection#fa958a89ba95999f968f89d49995c5898f98909f998ec7bb8a8a9693999b8e939594da187a6edaae929f88979b96daa983898e9f9789daae9f9992949399939b94" class="apply-btn">Apply for this role</a>
+            <p class="apply-note">Resume. Tell us about a system you've kept running that no one else noticed.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLE 7: Director of Operations -->
+  <div class="role-card" data-dept="leadership">
+    <div class="role-summary" onclick="toggleRole(this)">
+      <div>
+        <div class="role-dept">Leadership · Operations</div>
+        <div class="role-title">Director of Operations</div>
+      </div>
+      <div class="role-meta">Full-time</div>
+      <div class="role-salary">$340,000 – $420,000</div>
+      <div class="expand-icon">+</div>
+    </div>
+    <div class="role-detail">
+      <div class="detail-grid">
+        <div>
+          <p class="detail-lede">The ops floor is the heartbeat. You set the rhythm. You hold the standard when the pressure is on.</p>
+          <div class="detail-section">
+            <h4>About the role</h4>
+            <p>The Director of Operations is responsible for the entire ops floor: the operators, the rotation schedules, the retirement protocols, and the quality of judgment that the team brings to the runs. This is a role for someone who has operated at this level — who understands simulation systems from the inside — and who can now lead the people who do.</p>
+            <p>The ops floor is the operational core of Ocelus. Everything that happens in Orchard, Lyra, and Muse depends on the quality of observation that happens here first. The Director sets that standard.</p>
+          </div>
+          <div class="detail-section">
+            <h4>What you'll do</h4>
+            <ul>
+              <li>Lead a team of 18–22 simulation systems operators across three rotation shifts</li>
+              <li>Own the retirement protocol: define, refine, and hold the standard for retire-or-continue decisions</li>
+              <li>Build and maintain the training curriculum for new operators — including the parts that can't be written down</li>
+              <li>Partner with Orchard, Lyra, and Muse on cross-departmental coordination and harvest pipeline management</li>
+              <li>Report to the founder on ops floor performance, anomaly trends, and personnel matters</li>
+              <li>Make the hard calls when the floor needs a decision and there isn't time for consensus</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>What we're looking for</h4>
+            <ul>
+              <li>5+ years operating at a senior level in a simulation, systems, or infrastructure environment</li>
+              <li>Demonstrated leadership of rotating-shift technical teams</li>
+              <li>Deep understanding of what makes a good operator — the judgment, not just the skills</li>
+              <li>High personal integrity. The ops floor makes irreversible decisions. You need to be someone people trust with that.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="sidebar-card">
+            <div class="dept-badge badge-leadership">Leadership · Ops</div>
+            <div class="sidebar-row"><span class="key">Location</span><span class="val">Mission District, San Francisco</span></div>
+            <div class="sidebar-row"><span class="key">Type</span><span class="val">Full-time, on-site</span></div>
+            <div class="sidebar-row"><span class="key">Level</span><span class="val">Director</span></div>
+            <div class="sidebar-row"><span class="key">Salary</span><span class="val">$340,000 – $420,000 base</span></div>
+            <div class="sidebar-row"><span class="key">Equity</span><span class="val">0.12% – 0.24%</span></div>
+            <div class="sidebar-row"><span class="key">Reports to</span><span class="val">Founder / CEO</span></div>
+            <a href="/cdn-cgi/l/email-protection#b2ddc2c1f2ddd1d7dec7c19cd1dd8dc1c7d0d8d7d1c68ff3c2c2dedbd1d3c6dbdddc9250322692f6dbc0d7d1c6ddc092ddd492fdc2d7c0d3c6dbdddcc1" class="apply-btn">Apply for this role</a>
+            <p class="apply-note">Write to us. No formal process. We'll know quickly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="bottom-note">
+  <p>"Set the room right, and the people teach you."</p>
+  <span>We are always interested in people who notice things. <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="86e9f6f5c6e9e5e3eaf3f5a8e5e9">[email&#160;protected]</a></span>
+</div>
+
+<footer>
+  <span class="creed">rooms teach. retire clean.</span>
+  <span class="contact"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="355a4546755a56505940461b565a">[email&#160;protected]</a> · Mission District, San Francisco · ocelus.co</span>
+</footer>
+
+<!-- EASTER EGG: LAUNDROMAT CLIP — A-71 -->
+<div class="clip-overlay" id="clip-overlay" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="clip-console">
+    <div class="clip-header">
+      <span class="clip-header-id">A-71 &nbsp;·&nbsp; ops view &nbsp;·&nbsp; clip: laundromat, fillmore st</span>
+      <span class="clip-header-status">running · week 13</span>
+      <button class="clip-close" onclick="closeClip()">close ×</button>
+    </div>
+    <div class="clip-image-wrap">
+      <!-- Place laundromat-clip.jpg in the same folder as this HTML. -->
+      <!-- Midjourney prompt: interior laundromat warm amber light, dryers spinning,
+           boy at table drawing loops in notebook, muted cinematic grain, 16:9 -->
+      <img src="laundromat-clip.jpg" alt=""
+        onerror="this.style.display='none';document.querySelector('.clip-placeholder').style.display='flex'">
+      <div class="clip-placeholder" style="display:none;">
+        <span class="clip-placeholder-label">[ image pending · laundromat-clip.jpg ]</span>
+        <span class="clip-placeholder-label" style="opacity:0.5;">place your render in the same folder</span>
+      </div>
+      <div class="clip-heatmap">
+        <div class="hm-bar" style="height:18px;"></div>
+        <div class="hm-bar" style="height:24px;"></div>
+        <div class="hm-bar" style="height:20px;"></div>
+        <div class="hm-bar" style="height:28px;"></div>
+        <div class="hm-bar" style="height:22px;"></div>
+        <div class="hm-bar" style="height:16px;"></div>
+        <div class="hm-bar" style="height:25px;"></div>
+        <div class="hm-bar" style="height:19px;"></div>
+      </div>
+      <div class="clip-util">
+        <span>utility score &nbsp;0.87</span>
+        <span>clarity &nbsp;·&nbsp; fine</span>
+        <span>sim-time &nbsp;·&nbsp; 4 weeks elapsed</span>
+      </div>
+    </div>
+    <div class="clip-notes">
+      <span class="clip-note-line">// A-71 &nbsp;·&nbsp; spin date 2029.01.14 &nbsp;·&nbsp; operator: singh, maya</span>
+      <span class="clip-note-line">&nbsp;</span>
+      <span class="clip-note-line hi">dryers at 57 rpm. i counted.</span>
+      <span class="clip-note-line">bell over the door catches in its hinge. not quite broken. not quite whole.</span>
+      <span class="clip-note-line">boy at the table with a notebook. drawing loops. <em>four notes, same as yesterday.</em></span>
+      <span class="clip-note-line">&nbsp;</span>
+      <span class="clip-note-line">clarity sufficient. utility holding.</span>
+      <span class="clip-note-line hi">not on the shortlist. &nbsp;<em>hasn't hit the Line.</em></span>
+      <span class="clip-note-line">&nbsp;</span>
+      <span class="clip-note-line">// i don't know why i keep writing that down.</span>
+    </div>
+    <div class="clip-footer">
+      <span class="clip-footer-op">ops floor · ocelus · mission district</span>
+      <span class="clip-footer-decision">continue &nbsp;·&nbsp; no retire</span>
+    </div>
+  </div>
+  <p class="clip-caption">press esc or click outside to close</p>
+</div>
+
+<script>
+  function openClip(e) {
+    e.stopPropagation();
+    var ov = document.getElementById('clip-overlay');
+    ov.style.display = 'flex';
+    ov.offsetHeight;
+    ov.classList.add('open');
+  }
+  function closeClip() {
+    var ov = document.getElementById('clip-overlay');
+    ov.classList.remove('open');
+    setTimeout(function(){ ov.style.display = 'none'; }, 350);
+  }
+  function toggleRole(summaryEl) {
+    var card = summaryEl.closest('.role-card');
+    var isOpen = card.classList.contains('open');
+    document.querySelectorAll('.role-card.open').forEach(function(c){ c.classList.remove('open'); });
+    if (!isOpen) card.classList.add('open');
+  }
+  function filterRoles(dept, btn) {
+    document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var cards = document.querySelectorAll('.role-card');
+    var count = 0;
+    cards.forEach(function(card) {
+      var match = dept === 'all' || card.dataset.dept === dept;
+      card.style.display = match ? 'block' : 'none';
+      if (match) count++;
+    });
+    document.getElementById('role-count').textContent = count + ' open role' + (count !== 1 ? 's' : '');
+  }
+  document.addEventListener('DOMContentLoaded', function() {
+    var ov = document.getElementById('clip-overlay');
+    ov.style.display = 'none';
+    ov.addEventListener('click', function(e){ if (e.target === ov) closeClip(); });
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeClip(); });
+</script>
+</body>
+</html>
