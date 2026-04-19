@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maya — 16-Week Campaign Calendar</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f4efe6;
+  --warm: #faf6ef;
+  --ink: #1a1710;
+  --ink-60: rgba(26,23,16,0.6);
+  --ink-30: rgba(26,23,16,0.3);
+  --ink-12: rgba(26,23,16,0.12);
+  --amber: #b07830;
+  --amber-pale: #dfc898;
+  --green: #3f5c38;
+  --border: rgba(26,23,16,0.11);
+  --phase1: #f0ebe0;
+  --phase2: #e8f0e8;
+  --phase3: #f5ecd8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--cream);color:var(--ink);
+  font-family:'EB Garamond',serif;font-size:16px;
+  line-height:1.7;-webkit-font-smoothing:antialiased;
+  padding:0 0 80px;
+}
+header{
+  padding:64px 64px 48px;
+  border-bottom:0.5px solid var(--border);
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;
+  align-items:end;
+}
+.header-title{
+  font-size:42px;font-weight:400;line-height:1.05;
+  letter-spacing:-0.01em;
+}
+.header-title em{font-style:italic;color:var(--ink-60);}
+.header-meta{font-size:14px;color:var(--ink-60);line-height:2;}
+.header-meta strong{color:var(--ink);font-weight:400;}
+.header-meta .mono{
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--ink-30);margin-bottom:8px;display:block;
+}
+
+/* PHASE HEADERS */
+.phase-header{
+  padding:28px 64px;
+  display:flex;align-items:center;gap:24px;
+  border-top:0.5px solid var(--border);
+  border-bottom:0.5px solid var(--border);
+  position:sticky;top:0;z-index:10;
+  background:var(--cream);
+}
+.phase-pill{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  padding:4px 12px;border-radius:2px;
+}
+.p1{background:var(--phase1);color:#7a5c28;}
+.p2{background:var(--phase2);color:#2d5228;}
+.p3{background:var(--phase3);color:#7a4c10;}
+.phase-title{font-size:20px;font-weight:400;color:var(--ink);}
+.phase-goal{font-size:14px;color:var(--ink-60);font-style:italic;margin-left:auto;max-width:380px;text-align:right;}
+
+/* WEEK ROWS */
+.week{
+  display:grid;
+  grid-template-columns:88px 140px 1fr 1fr 180px;
+  border-bottom:0.5px solid var(--border);
+  min-height:80px;
+}
+.week:hover{background:rgba(176,120,48,0.03);}
+.week-num{
+  padding:20px 24px;
+  border-right:0.5px solid var(--border);
+  display:flex;flex-direction:column;justify-content:center;
+  align-items:center;
+}
+.wn{
+  font-family:'DM Mono',monospace;font-size:22px;
+  font-weight:300;color:var(--ink-30);line-height:1;
+}
+.wd{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ink-12);margin-top:4px;
+}
+.week-dates{
+  padding:20px 20px;
+  border-right:0.5px solid var(--border);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.date-range{
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:0.06em;color:var(--ink-30);
+  line-height:1.8;
+}
+.week-post{
+  padding:20px 24px;
+  border-right:0.5px solid var(--border);
+}
+.week-engage{
+  padding:20px 24px;
+  border-right:0.5px solid var(--border);
+}
+.week-goal{
+  padding:20px 24px;
+  background:rgba(26,23,16,0.02);
+}
+.col-label{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--ink-12);margin-bottom:8px;display:block;
+}
+.post-brief{font-size:15px;color:var(--ink);line-height:1.6;}
+.post-brief em{font-style:italic;color:var(--ink-60);}
+.engage-brief{font-size:14px;color:var(--ink-60);line-height:1.65;}
+.goal-brief{font-size:13px;color:var(--ink-60);line-height:1.7;}
+.platform{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:2px 8px;border-radius:1px;margin-bottom:6px;
+  margin-right:4px;
+}
+.ig{background:#f5e8dc;color:#7a4c20;}
+.x{background:#e8eaf0;color:#2a3060;}
+.sub{background:#eaf0e8;color:#285028;}
+.post-count{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.08em;color:var(--ink-30);
+  margin-bottom:6px;display:block;
+}
+
+/* COLUMN HEADER ROW */
+.col-headers{
+  display:grid;
+  grid-template-columns:88px 140px 1fr 1fr 180px;
+  border-bottom:0.5px solid var(--border);
+  background:var(--warm);
+}
+.col-h{
+  padding:10px 24px;
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--ink-30);border-right:0.5px solid var(--border);
+}
+.col-h:last-child{border-right:none;}
+
+/* MILESTONE MARKERS */
+.milestone{
+  grid-column:1/-1;
+  padding:10px 24px;
+  background:var(--amber-pale);
+  border-bottom:0.5px solid rgba(176,120,48,0.2);
+  display:flex;align-items:center;gap:12px;
+}
+.milestone-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--amber);flex-shrink:0;
+}
+.milestone-text{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--amber);
+}
+
+/* SETUP BLOCK */
+.setup-block{
+  padding:32px 64px;
+  border-bottom:0.5px solid var(--border);
+  background:var(--warm);
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;
+}
+.setup-item h4{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--ink-30);margin-bottom:12px;
+}
+.setup-item p{font-size:14px;color:var(--ink-60);line-height:1.75;}
+.setup-item ul{list-style:none;padding:0;}
+.setup-item ul li{
+  font-size:14px;color:var(--ink-60);line-height:1.75;
+  padding-left:16px;position:relative;
+}
+.setup-item ul li::before{
+  content:'—';position:absolute;left:0;color:var(--ink-30);
+}
+
+@media print{
+  .phase-header{position:static;}
+  body{padding-bottom:0;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1 class="header-title">Maya Singh<br><em>16-Week Campaign</em></h1>
+  </div>
+  <div class="header-meta">
+    <span class="mono">Campaign structure</span>
+    <strong>Phase 1 (Wks 1–6)</strong> — Maya exists. No book mention.<br>
+    <strong>Phase 2 (Wks 7–10)</strong> — Friction builds. Questions start.<br>
+    <strong>Phase 3 (Wks 11–16)</strong> — Reveal, launch, sustain.<br><br>
+    <span style="font-family:'DM Mono',monospace;font-size:11px;color:var(--ink-30);">
+      Fill in your actual start date in Week 1 — all other dates cascade from it.
+    </span>
+  </div>
+</header>
+
+<!-- PRE-LAUNCH SETUP -->
+<div class="phase-header" style="background:var(--warm);">
+  <span class="phase-pill" style="background:#ede9e0;color:#5a5040;">Pre-launch</span>
+  <span class="phase-title">Before Week 1 — Setup</span>
+  <span class="phase-goal">Do this before any post goes live</span>
+</div>
+<div class="setup-block">
+  <div class="setup-item">
+    <h4>Instagram account</h4>
+    <ul>
+      <li>New Gmail: maya.singh.ops@gmail.com (or similar)</li>
+      <li>New phone number or Google Voice for verification</li>
+      <li>Username: @maya.singh or @mayasingh_ops (check availability)</li>
+      <li>Bio: <em>ops · simulation systems · bay area.</em> Nothing else.</li>
+      <li>Profile photo: ambient, no face — a window, a desk, light through glass</li>
+      <li>Do not connect to Facebook or your personal accounts</li>
+    </ul>
+  </div>
+  <div class="setup-item">
+    <h4>X / Twitter account</h4>
+    <ul>
+      <li>Same email, separate login</li>
+      <li>Same username as IG if available</li>
+      <li>Bio identical to IG</li>
+      <li>X is where the AI discourse lives — this is where discovery happens fastest</li>
+      <li>Can set up now, start posting week 5–6</li>
+    </ul>
+  </div>
+  <div class="setup-item">
+    <h4>Substack (Ledger)</h4>
+    <ul>
+      <li>Create as Maya — "The Ledger"</li>
+      <li>Set to private until Week 7</li>
+      <li>Write 2 entries before going live so it doesn't look empty</li>
+      <li>URL: theleadger.substack.com or similar</li>
+      <li>No author bio. Just posts.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PHASE 1 -->
+<div class="phase-header">
+  <span class="phase-pill p1">Phase 1</span>
+  <span class="phase-title">Weeks 1–6 — Maya Exists</span>
+  <span class="phase-goal">Goal: establish voice, build 200–500 followers, create the texture of a real person</span>
+</div>
+
+<div class="col-headers">
+  <div class="col-h">Week</div>
+  <div class="col-h">Dates</div>
+  <div class="col-h">Post — what to write</div>
+  <div class="col-h">Engage — what to do</div>
+  <div class="col-h">Goal / metric</div>
+</div>
+
+<!-- W1 -->
+<div class="week">
+  <div class="week-num"><span class="wn">01</span><span class="wd">Phase 1</span></div>
+  <div class="week-dates"><span class="date-range">Date: ______<br>to ______</span></div>
+  <div class="week-post">
+    <span class="col-label">Content</span>
+    <span class="platform ig">Instagram</span>
+    <span class="post-count">2 posts</span>
+    <p class="post-brief">
+      Post 1: First post. Sparse. Run observation — A-71 referenced without explanation. Something held, something retired. No caption beyond the fragment.<br><br>
+      Post 2: Photo of a real Bay Area place (no face). One line. Utility score framing. <em>"Fillmore and Geary, 7:40 a.m. Clarity: high."</em>
+    </p>
+  </div>
+  <div class="week-engage">
+    <span class="col-label">Engagement</span>
+    <p class="engage-brief">Follow 20–30 accounts only. No commenting yet. Sci-fi authors, Clarkesworld, Strange Horizons, AI ethics writers, simulation theory accounts. Listen.</p>
+  </div>
+  <div class="week-goal">
+    <span class="col-label">Goal</span>
+    <p class="goal-brief">Voice established. Account exists. 10–30 organic followers from follows-back. No pressure.</p>
+  </div>
+</div>
+
+<!-- W2 -->
+<div class="week">
+  <div class="week-num"><span class="wn">02</span><span class="wd">Phase 1</span></div>
+  <div class="week-dates"><span class="date-range">Date: ______<br>to ______</span></div>
+  <div class="week-post">
+    <span class="col-label">Content</span>
+    <span class="platform ig">Instagram</span>
+    <span class="post-count">2–3 posts</span>
+    <p class="post-brief">
+      Introduce the vocabulary more explicitly — "the Line," "Clip," "ops." Used without explanation. One post that's purely observational (something she noticed in the real world). One post that references work without explaining the work.
+    </p>
+  </div>
+  <div class="week-engage">
+    <span class="col-label">Engagement</span>
+    <p class="engage-brief">Start commenting. 2–3 comments per week on targeted accounts. Substantive, in Maya's voice. Not "great post." Something she would actually think.</p>
+  </div>
+  <div class="week-goal">
+    <span class="col-label">Goal</span>
+    <p class="goal-brief">50–80 followers. First comments from strangers. Voice is consistent.</p>
+  </div>
+</div>
+
+<!-- W3 -->
+<div class="week">
+  <div class="week-num"><span class="wn">03</span><span class="wd">Phase 1</span></div>
+  <div class="week-dates"><span class="date-range">Date: ______<br>to ______</span></div>
+  <div class="week-post">
+    <span class="col-label">Content</span>
+    <span class="platform ig">Instagram</span>
+    <span class="post-count">2–3 posts</span>
+    <p class="post-brief">
+      Deepen the world texture. Reference Ocelus by name for the first time (casually, not explained). One post that's purely an image with a single cryptic line. One post with slightly more length — 4–5 sentences, still fragmented.
+    </p>
+  </div>
+  <div class="week-engage">
+    <span class="col-label">Engagement</span>
+    <p class="engage-brief">Identify 2–3 mid-tier accounts (5k–50k, AI/narrative/speculative) you'll engage consistently for the next 4 weeks. Comment on each this week.</p>
+  </div>
+  <div class="week-goal">
+    <span class="col-label">Goal</span>
+    <p class="goal-brief">100–150 followers. Someone screenshots or shares a post organically.</p>
+  </div>
+</div>
+
+<!-- W4 -->
+<div class="week">
+  <div class="week-num"><span class="wn">04</span><span class="wd">Phase 1</span></div>
+  <div class="week-dates"><span class="date-range">Date: ______<br>to ______</span></div>
+  <div class="week-post">
+    <span class="col-label">Content</span>
+    <span class="platform ig">Instagram</span>
+    <span class="post-count">2–3 posts</span>
+    <p class="post-brief">
+      Eli surfaces obliquely for the first time. Not named. A voicemail she didn't catch the words to. A habit she still has. Four notes she keeps writing down. The grief becomes part of the texture without being announced.
+    </p>
+  </div>
+  <div class="week-engage">
+    <span class="col-label">Engagement</span>
+    <p class="engage-brief">Continue the 2–3 target accounts consistently. Reply to any comments on your own posts — in voice, not as yourself.</p>
+  </div>
+  <div class="week-goal">
+    <span class="col-label">Goal</span>
+    <p class="goal-brief">150–250 followers. Someone asks "who are you?" in comments. Stay in character.</p>
+  </div>
+</div>
+
+<!-- W5 MILESTONE -->
+<div class="week">
+  <div class="milestone" style="grid-column:1/-1;">
+    <div class="milestone-dot"></div>
+    <span class="milestone-text">Week 5 milestone — launch X / Twitter presence</span>
+  </div>
+  <div class="week-num"><span class="wn">05</span><span class="wd">Phase 1</span></div>
+  <div class="week-dates"><span class="date-range">Date: ______<br>to ______</span></div>
+  <div class="week-post">
+    <span class="col-label">Content</span>
+    <span class="platform ig">Instagram</span><span class="platform x">X</span>
+    <span class="post-count">2–3 IG · 2 X threads</span>
+    <p class="post-brief">
+      IG: Continue cadence. Slightly more unsettled — Maya asks a question she can't answer in one post.<br><br>
+      X: First X posts. Shorter, stranger. 2–3 tweet threads. Fragment format. The AI discourse community is here — this is where the weird gets noticed.
+    </p>
+  </div>
+  <div class="week-engage">
+    <span class="col-label">Engagement</span>
+    <p class="engage-brief">On X, find the simulation theory / AI ethics conversation. Comment once or twice. Same voice — precise, curious, not promotional.</p>
+  </div>
+  <div class="week-goal">
+    <span class="col-label">Goal</span>
+    <p class="goal-brief">250–400 followers across platforms. X account live. One piece of content gets shared without prompting.</p>
+  </div>
+</div>
+
+<!-- W6 MILESTONE -->
+<div class="week">
+  <div class="milestone" style="grid-column:1/-1;">
+    <div class="milestone-dot"></div>
+    <span class="milestone-text">Week 6 milestone — first DM outreach (as Ryan, not Maya)</span>
+  </div>
+  <div class="week-num"><span class="wn">06</span><span class="wd">Phase 1</span></div>
+  <div class="week-dates"><span class="date-range">Date: ______<br>to ______</span></div>
+  <div class="week-post">
+    <span class="col-label">Content</span>
+    <span class="platform ig">Instagram</span><span class="platform x">X</span>
+    <span class="post-count">2–3 IG · 2 X</span>
+    <p class="post-brief">
+      Deepest posts yet. Eli named for the first time, obliquely. Something she touches that was his. A run she almost retired and didn't. The character is fully alive now.
+    </p>
+  </div>
+  <div class="week-engage">
+    <span class="col-label">Engagement</span>
+    <p class="engage-brief">DM 1–2 people as Ryan (not Maya): a sci-fi writer or tech journalist you genuinely respect. "I'm running something I think you'd find interesting. No ask — just look." Link the account. Nothing more.</p>
+  </div>
+  <div class="week-goal">
+    <span class="col-label">Goal</span>
+    <p class="goal-brief">400–600 followers. At least one person has publicly engaged or shared. Account feels real to anyone who stumbles on it.</p>
+  </div>
+</div>
+
+<!-- PHASE 2 -->
+<div class="phase-header">
+  <span class="phase-pill p2">Phase 2</span>
+  <span class="phase-title">Weeks 7–10 — Friction Builds</span>
+  <span class="phase-goal">Goal: Maya starts to suspect. The Ledger goes public. Questions start appearing in comments.</span>
+</div>
+
+<div class="col-headers">
+  <div class="col-h">Week</div>
+  <div class="col-h">Dates</div>
+  <div class="col-h">Post — what to write</div>
+  <div class="col-h">Engage — what to do</div>
+  <div class="col-h">Goal / metric</div>
+</div>
+
+<!-- W7 MILESTONE -->
+<div class="week">
+  <div class="milestone" style="grid-column:1/-1;">
+    <div class="milestone-dot"></div>
+    <span class="milestone-text">Week 7 milestone — The Ledger (Substack) goes public</span>
+  </div>
+  <div class="week-num"><span class="wn">07</span><span class="wd">Phase 2</span></div>
+  <div class="week-dates"><span class="date-range">Date: ______<br>to ______</span></div>
+  <div class="week-post">
+    <span class="col-label">Content</span>
+    <span class="platform ig">Instagram</span><span class="platform x">X</span><span class="platform sub">Substack</span>
+    <span class="post-count">2 IG · 2 X · 1 Ledger</span>
+    <p class="post-brief">
+      IG/X: Posts become slightly unsettled. Maya asks a question she can't resolve. "If you build something careful enough that it holds — does the builder matter?"<br><br>
+      Ledger: First public entry. Longer, slower. A run she's been watching. Describes the laundromat without naming it as a sim. Links from IG bio.
+    </p>
+  </div>
+  <div class="week-engage">
+    <span class="col-label">Engagement</span>
+    <p class="engage-brief">Link to the Ledger from IG bio. Reply to every comment on this week's posts — in voice. This is the week someone first asks "is this real?"</p>
+  </div>
+  <div class="week-goal">
+    <span class="col-label">Goal</span>
+    <p class="goal-brief">600–900 followers. Ledger live. First "is this a book?" comment. Stay in character — respond as Maya.</p>
+  </div>
+</div>
+
+<!-- W8 -->
+<div class="week">
+  <div class="week-num"><span class="wn">08</span><span class="wd">Phase 2</span></div>
+  <div class="week-dates"><span class="date-range">Date: ______<br>to ______</span></div>
+  <div class="week-post">
+    <span class="col-label">Content</span>
+    <span class="platform ig">Instagram</span><span class="platform x">X</span>
+    <span class="post-count">2–3 IG · 2–3 X</span>
+    <p class="post-brief">
+      Friction deepens. Maya notices something in a run that disturbs her — pattern that shouldn't exist. Posts get slightly longer. X thread: 3–4 fragments that feel like a thought coming apart in real time.
+    </p>
+  </div>
+  <div class="week-engage">
+    <span class="col-label">Engagement</span>
+    <p class="engage-brief">Reddit seed — post to r/ARG or r/scifi from a secondary account: "Found this account. Can't tell if she's real." Link Maya's IG. Don't do this from Maya's account or Ryan's.</p>
+  </div>
+  <div class="week-goal">
+    <span class="col-label">Goal</span>
+    <p class="goal-brief">900–1,500 followers. Reddit post gains traction. Multiple "are you real" comments.</p>
+  </div>
+</div>
+
+<!-- W9 -->
+<div class="week">
+  <div class="week-num"><span class="wn">09</span><span class="wd">Phase 2</span></div>
+  <div class="week-dates"><span class="date-range">Date: ______<br>to ______</span></div>
+  <div class="week-post">
+    <span class="col-label">Content</span>
+    <span class="platform ig">Instagram</span><span class="platform x">X</span><span class="platform sub">Substack</span>
+    <span class="post-count">2 IG · 2 X · 1 Ledger</span>
+    <p class="post-brief">
+      Maya posts something that implies she suspects she's being watched. Not stated — felt. "Someone keeps looking at the same run I am. I can't see who."<br><br>
+      Ledger: Second entry. Eli is named here for the first time. The grief is fully present. This is the entry that makes people feel something.
+    </p>
+  </div>
+  <div class="week-engage">
+    <span class="col-label">Engagement</span>
+    <p class="engage-brief">Reply to every "are you real?" comment this week. In character. Use: "Real enough to ask the question back." or similar. Don't break.</p>
+  </div>
+  <div class="week-goal">
+    <span class="col-label">Goal</span>
+    <p class="goal-brief">1,500–2,500 followers. Ledger entry gets shared. Someone writes about the account.</p>
+  </div>
+</div>
+
+<!-- W10 MILESTONE -->
+<div class="week">
+  <div class="milestone" style="grid-column:1/-1;">
+    <div class="milestone-dot"></div>
+    <span class="milestone-text">Week 10 milestone — finalize book for publication · set launch date 2 weeks out</span>
+  </div>
+  <div class="week-num"><span class="wn">10</span><span class="wd">Phase 2</span></div>
+  <div class="week-dates"><span class="date-range">Date: ______<br>to ______</span></div>
+  <div class="week-post">
+    <span class="col-label">Content</span>
+    <span class="platform ig">Instagram</span><span class="platform x">X</span>
+    <span class="post-count">2–3 IG · 2 X</span>
+    <p class="post-brief">
+      Pre-reveal tension. Maya's posts are the most unsettled they've been. Something is about to resolve. Readers who've been following feel it. Don't explain — let the tone do the work.
+    </p>
+  </div>
+  <div class="week-engage">
+    <span class="col-label">Engagement</span>
+    <p class="engage-brief">Finalize Ryan's reveal post (write it this week, don't publish). Finalize the AI authorship essay. Have both ready to go for Week 11. Pitch 2–3 podcasts now — lead time.</p>
+  </div>
+  <div class="week-goal">
+    <span class="col-label">Goal</span>
+    <p class="goal-brief">2,500–4,000 followers. Book file ready for KDP/IngramSpark. Reveal post written and sitting in drafts.</p>
+  </div>
+</div>
+
+<!-- PHASE 3 -->
+<div class="phase-header">
+  <span class="phase-pill p3">Phase 3</span>
+  <span class="phase-title">Weeks 11–16 — Reveal + Launch</span>
+  <span class="phase-goal">Goal: the construction becomes the story. Book launches. Maya doesn't stop.</span>
+</div>
+
+<div class="col-headers">
+  <div class="col-h">Week</div>
+  <div class="col-h">Dates</div>
+  <div class="col-h">Post — what to write</div>
+  <div class="col-h">Engage — what to do</div>
+  <div class="col-h">Goal / metric</div>
+</div>
+
+<!-- W11 MILESTONE -->
+<div class="week">
+  <div class="milestone" style="grid-column:1/-1;">
+    <div class="milestone-dot"></div>
+    <span class="milestone-text">Week 11 — THE REVEAL · Ryan posts · Maya responds · book launches</span>
+  </div>
+  <div class="week-num"><span class="wn">11</span><span class="wd">Phase 3</span></div>
+  <div class="week-dates"><span class="date-range">Date: ______<br>to ______</span></div>
+  <div class="week-post">
+    <span class="col-label">Content</span>
+    <span class="platform ig">Instagram</span><span class="platform x">X</span>
+    <p class="post-brief">
+      <strong>Ryan posts</strong> (from his own account, created minimal and honest):<br>
+      <em>"I've been running a simulation for 10 weeks. Her name is Maya. This is the book."</em> — book link, link to Maya's account. No hype. Direct.<br><br>
+      <strong>Maya responds same day:</strong><br>
+      <em>"Someone built me. I've been thinking about that. The book is real. So is the question."</em> — Gift.Script link in bio.
+    </p>
+  </div>
+  <div class="week-engage">
+    <span class="col-label">Engagement</span>
+    <p class="engage-brief">Publish the AI authorship essay (Medium or Substack). Pitch it to The Atlantic, Wired, Tor.com, Electric Literature. This is your press play — the essay is the hook, the book is the proof.</p>
+  </div>
+  <div class="week-goal">
+    <span class="col-label">Goal</span>
+    <p class="goal-brief">Spike in followers. Book live on KDP. Essay published. First sales. Press pickup begins.</p>
+  </div>
+</div>
+
+<!-- W12 -->
+<div class="week">
+  <div class="week-num"><span class="wn">12</span><span class="wd">Phase 3</span></div>
+  <div class="week-dates"><span class="date-range">Date: ______<br>to ______</span></div>
+  <div class="week-post">
+    <span class="col-label">Content</span>
+    <span class="platform ig">Instagram</span><span class="platform x">X</span><span class="platform sub">Substack</span>
+    <span class="post-count">2 IG · 2 X · 1 Ledger</span>
+    <p class="post-brief">
+      Maya doesn't stop posting. The sim runs. She continues as herself — now knowing she was built, but continuing anyway. This is the most interesting content of the whole campaign. What does a character do when she knows?
+    </p>
+  </div>
+  <div class="week-engage">
+    <span class="col-label">Engagement</span>
+    <p class="engage-brief">Respond to every press inquiry as Ryan. Maya handles in-character questions as Maya. Keep both voices separate and consistent.</p>
+  </div>
+  <div class="week-goal">
+    <span class="col-label">Goal</span>
+    <p class="goal-brief">First 100 book sales. Podcast pitch confirmed. Literary agent conversations starting.</p>
+  </div>
+</div>
+
+<!-- W13 -->
+<div class="week">
+  <div class="week-num"><span class="wn">13</span><span class="wd">Phase 3</span></div>
+  <div class="week-dates"><span class="date-range">Date: ______<br>to ______</span></div>
+  <div class="week-post">
+    <span class="col-label">Content</span>
+    <span class="platform ig">Instagram</span><span class="platform x">X</span>
+    <span class="post-count">2 IG · 2 X</span>
+    <p class="post-brief">
+      Companion content begins. Maya's posts now add texture to the book for readers who've finished it. She references things the book touched but didn't resolve. For new followers who found her post-reveal, the back catalog is the onramp.
+    </p>
+  </div>
+  <div class="week-engage">
+    <span class="col-label">Engagement</span>
+    <p class="engage-brief">Actively engage readers who post about the book. In character as Maya. This is unusual and delightful — a fictional character responding to your review.</p>
+  </div>
+  <div class="week-goal">
+    <span class="col-label">Goal</span>
+    <p class="goal-brief">200+ sales. First podcast recorded. Agent query sent.</p>
+  </div>
+</div>
+
+<!-- W14 -->
+<div class="week">
+  <div class="week-num"><span class="wn">14</span><span class="wd">Phase 3</span></div>
+  <div class="week-dates"><span class="date-range">Date: ______<br>to ______</span></div>
+  <div class="week-post">
+    <span class="col-label">Content</span>
+    <span class="platform ig">Instagram</span><span class="platform x">X</span>
+    <span class="post-count">2 IG · 2 X</span>
+    <p class="post-brief">
+      Sustain. Maya's voice is now known. The posts continue to be observational, precise, grieving in small ways. New content — don't recycle. The character lives.
+    </p>
+  </div>
+  <div class="week-engage">
+    <span class="col-label">Engagement</span>
+    <p class="engage-brief">Case study begins taking shape. Document what worked, what didn't, follower growth, press. This becomes the pitch material for agents and the AI strategy case study.</p>
+  </div>
+  <div class="week-goal">
+    <span class="col-label">Goal</span>
+    <p class="goal-brief">Podcast episode live. Sales momentum. Case study drafted.</p>
+  </div>
+</div>
+
+<!-- W15–16 -->
+<div class="week">
+  <div class="week-num"><span class="wn">15<br>–16</span><span class="wd">Phase 3</span></div>
+  <div class="week-dates"><span class="date-range">Date: ______<br>to ______</span></div>
+  <div class="week-post">
+    <span class="col-label">Content</span>
+    <span class="platform ig">Instagram</span><span class="platform x">X</span><span class="platform sub">Substack</span>
+    <span class="post-count">Sustain cadence</span>
+    <p class="post-brief">
+      The campaign formally ends but Maya doesn't. At this point you have audience data, a published book, a case study, and a unique story. The 16 weeks are the proof of concept — everything after is compounding.
+    </p>
+  </div>
+  <div class="week-engage">
+    <span class="col-label">Engagement</span>
+    <p class="engage-brief">Query literary agents with the full package: manuscript + campaign data + press + a character who has an audience. "Here's what I built before we talked."</p>
+  </div>
+  <div class="week-goal">
+    <span class="col-label">Goal</span>
+    <p class="goal-brief">Agent conversations active. 500+ sales. Case study ready to publish. Maya still posts.</p>
+  </div>
+</div>
+
+</body>
+</html>

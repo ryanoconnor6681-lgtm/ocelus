@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — Ocelus</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f3ede3;--warm:#faf5ed;--ink:#18150e;
+  --ink-80:rgba(24,21,14,0.80);--ink-55:rgba(24,21,14,0.55);
+  --ink-30:rgba(24,21,14,0.30);--ink-12:rgba(24,21,14,0.12);
+  --amber:#a96e28;--amber-pale:#d9b87a;
+  --border:rgba(24,21,14,0.11);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--cream);color:var(--ink);
+  font-family:'EB Garamond',Georgia,serif;
+  font-size:18px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+a{text-decoration:none;color:inherit;}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  height:54px;padding:0 52px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(243,237,227,0.93);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:0.5px solid var(--border);
+}
+.logo{
+  font-size:14px;letter-spacing:0.22em;text-transform:uppercase;
+  font-weight:400;color:var(--ink);
+}
+.back{
+  font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.09em;
+  text-transform:uppercase;color:var(--ink-55);
+}
+.back:hover{color:var(--ink);}
+
+main{
+  max-width:720px;margin:0 auto;padding:140px 32px 120px;
+}
+.page-eyebrow{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:18px;
+}
+.page-h{
+  font-size:44px;line-height:1.1;font-weight:400;
+  letter-spacing:-0.01em;margin-bottom:12px;
+}
+.page-h em{font-style:italic;color:var(--amber);}
+.page-sub{
+  font-size:15px;color:var(--ink-55);
+  font-style:italic;margin-bottom:64px;
+  max-width:520px;
+}
+
+.ledger-item{
+  padding:28px 0;
+  border-bottom:0.5px solid var(--border);
+}
+.ledger-meta{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--ink-30);margin-bottom:10px;
+  display:flex;gap:18px;
+}
+.ledger-tag{color:var(--amber);}
+.ledger-body{
+  font-size:18px;line-height:1.78;color:var(--ink-80);
+}
+.ledger-body em{color:var(--amber);font-style:italic;}
+.mark{
+  display:inline-block;
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  padding:2px 8px;border-radius:2px;
+  margin-left:6px;
+}
+.mark.gift{background:rgba(169,110,40,0.12);color:var(--amber);}
+.mark.script{background:rgba(24,21,14,0.08);color:var(--ink-55);}
+
+.reveal{
+  margin-top:96px;padding:48px 0 0;
+  border-top:0.5px solid var(--border);
+  text-align:center;
+}
+.reveal-eyebrow{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--ink-30);margin-bottom:18px;
+}
+.reveal-h{
+  font-size:28px;line-height:1.3;font-weight:400;
+  letter-spacing:-0.005em;margin-bottom:14px;
+  max-width:560px;margin-left:auto;margin-right:auto;
+}
+.reveal-h em{font-style:italic;color:var(--amber);}
+.reveal-body{
+  font-size:15px;color:var(--ink-55);
+  max-width:480px;margin:0 auto 36px;
+}
+.reveal-cta{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--cream);background:var(--ink);
+  padding:14px 26px;border-radius:2px;
+  transition:background 0.2s;
+}
+.reveal-cta:hover{background:var(--amber);}
+.reveal-sub{
+  margin-top:20px;font-family:'DM Mono',monospace;
+  font-size:10px;letter-spacing:0.14em;
+  color:var(--ink-30);
+}
+
+footer{
+  padding:40px 52px;border-top:0.5px solid var(--border);
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.09em;color:var(--ink-30);text-align:center;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html"><span class="logo">Ocelus</span></a>
+  <a class="back" href="index.html">← back to ocelus</a>
+</nav>
+
+<main>
+  <div class="page-eyebrow">Internal · Analyst Ledger · M.</div>
+  <h1 class="page-h">The <em>ledger</em>.</h1>
+  <p class="page-sub">A private log kept by one of our analysts. Entries track distinctions between <em>Scripts</em> — the repeatable, the automated, the sold — and <em>Gifts</em> — the unrepeatable, the chosen, the given freely. Below: four recent fragments, released.</p>
+
+  <div class="ledger-item">
+    <div class="ledger-meta">
+      <span>Entry 194</span>
+      <span class="ledger-tag">Ops floor · 03:11</span>
+    </div>
+    <p class="ledger-body">A jazz musician inside run C-12 held one note longer than the score allowed. The room didn't punish him. It leaned in. <span class="mark gift">Gift</span></p>
+  </div>
+
+  <div class="ledger-item">
+    <div class="ledger-meta">
+      <span>Entry 201</span>
+      <span class="ledger-tag">Orchard · crossover</span>
+    </div>
+    <p class="ledger-body">A boy in MUS-017 is humming four notes as he codes patience into his agents. The same four notes appeared in three other sectors this cycle. No common origin. I do not think this is a coincidence. I do not think this is a pattern, either. <span class="mark gift">Gift</span></p>
+  </div>
+
+  <div class="ledger-item">
+    <div class="ledger-meta">
+      <span>Entry 213</span>
+      <span class="ledger-tag">Personal feed · 22:40</span>
+    </div>
+    <p class="ledger-body">The ad found me again — the one that knows my brother. It uses the phrase he used. It offers me a product he would have refused. I scrolled past. It will come back tomorrow with a different face. <span class="mark script">Script</span></p>
+  </div>
+
+  <div class="ledger-item">
+    <div class="ledger-meta">
+      <span>Entry 217</span>
+      <span class="ledger-tag">Keynote hall · M-10</span>
+    </div>
+    <p class="ledger-body">Daniel gave his speech. Everyone applauded. <span class="mark script">Script</span><br>There was one thing in the room that wasn't — a woman near the back, crying quietly. She thought no one saw. <span class="mark gift">Gift</span></p>
+  </div>
+
+  <div class="reveal">
+    <div class="reveal-eyebrow">// end of released fragment</div>
+    <h2 class="reveal-h">Maya's full ledger is <em>340 pages.</em></h2>
+    <p class="reveal-body">It is a novel about purpose in the age of intelligent machines. About the space between what we automate and what we mean.</p>
+    <a class="reveal-cta" href="https://www.amazon.com/Gift-Script-Ryan-OConnor/dp/B0GWMSRYWJ/" target="_blank" rel="noopener">Gift. Script on Amazon →</a>
+    <div class="reveal-sub">For readers of <em>Never Let Me Go</em> and <em>Exhalation</em>.</div>
+  </div>
+</main>
+
+<footer>
+  © 2029 Ocelus Inc. · Mission District · San Francisco · <span style="color:rgba(24,21,14,0.18);">// this world has been observed</span>
+</footer>
+
+</body>
+</html>

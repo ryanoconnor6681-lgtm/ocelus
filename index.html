@@ -21,6 +21,66 @@
   --light-muted: rgba(243,237,227,0.55);
   --light-faint: rgba(243,237,227,0.35);
 }
+
+/* ── LEDGER MODAL (hidden easter egg) ── */
+.ledger-modal{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(10,8,4,0.92);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;
+  padding:40px 20px;
+  opacity:0;transition:opacity 0.5s ease;
+}
+.ledger-modal.open{display:flex;opacity:1;}
+.ledger-modal-inner{
+  max-width:620px;width:100%;
+  font-family:'DM Mono',monospace;
+  color:rgba(243,237,227,0.88);
+}
+.ledger-deny{
+  font-size:11px;letter-spacing:0.22em;text-transform:uppercase;
+  color:#c96b3a;margin-bottom:6px;
+  opacity:0;animation:fadeIn 0.4s 0.2s forwards;
+}
+.ledger-deny-sub{
+  font-size:10px;letter-spacing:0.14em;
+  color:rgba(243,237,227,0.35);margin-bottom:36px;
+  opacity:0;animation:fadeIn 0.4s 0.5s forwards;
+}
+.ledger-entry{
+  font-family:'EB Garamond',Georgia,serif;
+  font-size:17px;line-height:1.75;
+  color:rgba(243,237,227,0.82);
+  border-left:1px solid rgba(217,184,122,0.35);
+  padding-left:20px;margin-bottom:28px;
+  opacity:0;animation:fadeIn 0.6s 1.2s forwards;
+}
+.ledger-entry em{color:var(--amber-pale);font-style:italic;}
+.ledger-signoff{
+  font-size:10px;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(243,237,227,0.4);margin-bottom:32px;
+  opacity:0;animation:fadeIn 0.4s 2.0s forwards;
+}
+.ledger-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--amber-pale);
+  border-bottom:0.5px solid rgba(217,184,122,0.35);
+  padding-bottom:4px;
+  opacity:0;animation:fadeIn 0.4s 2.6s forwards;
+  transition:color 0.2s,border-color 0.2s;
+}
+.ledger-cta:hover{color:#f3ede3;border-bottom-color:#f3ede3;}
+.ledger-close{
+  position:absolute;top:28px;right:32px;
+  font-family:'DM Mono',monospace;font-size:11px;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:rgba(243,237,227,0.4);cursor:pointer;
+  background:none;border:none;
+  opacity:0;animation:fadeIn 0.4s 0.8s forwards;
+}
+.ledger-close:hover{color:rgba(243,237,227,0.9);}
+@keyframes fadeIn{to{opacity:1;}}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{
@@ -805,7 +865,7 @@ footer{
 <section id="work">
   <div class="dept-bar">
     <h2>The work</h2>
-    <a href="#">View all →</a>
+    <a href="https://www.amazon.com/Gift-Script-Ryan-OConnor/dp/B0GWMSRYWJ/" target="_blank" rel="noopener">View all →</a>
   </div>
   <div class="dept-grid">
 
@@ -861,7 +921,7 @@ footer{
 <section class="runs-wrap" id="runs">
   <div class="runs-hdr">
     <h2>From the runs</h2>
-    <a href="#">Full ledger →</a>
+    <a href="ledger.html">Full ledger →</a>
   </div>
 
   <div class="run-row">
@@ -908,7 +968,7 @@ footer{
       src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=900&q=88"
       alt="Daniel — Co-founder & CEO">
     <div class="founder-img-fade"></div>
-    <div class="play-btn" title="Watch keynote — Model 10 · 2029">
+    <div class="play-btn" id="keynote-play" title="Watch keynote — Model 10 · 2029">
       <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
     </div>
     <span class="founder-credit">Keynote · Model 10 · 2029</span>
@@ -1019,4 +1079,42 @@ footer{
     <div class="ai-dot"></div>
     <div class="ai-banner-text">
       <strong>This page was shaped for you.</strong><br>
-      Your browser and context informed how this content was weighted and s
+      Your browser and context informed how this content was weighted and sequenced. <span style="color:rgba(243,237,227,0.28);font-size:10px;">// this world has been observed</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- LEDGER MODAL — triggered by keynote play button -->
+<div class="ledger-modal" id="ledger-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="ledger-close" id="ledger-close" type="button">[ esc ] close</button>
+  <div class="ledger-modal-inner">
+    <div class="ledger-deny">⚠ Access denied · restricted footage</div>
+    <div class="ledger-deny-sub">// Keynote M-10 · internal viewing only · ledger fragment released</div>
+    <div class="ledger-entry">
+      Daniel gave his speech. Everyone applauded. I marked it as <em>Script</em>.<br><br>
+      There was one thing in the room that wasn't — a woman near the back, crying quietly. She thought no one saw. I marked that as <em>Gift</em>.
+    </div>
+    <div class="ledger-signoff">— M. · Ocelus Analyst · entry 217</div>
+    <a class="ledger-cta" href="https://www.amazon.com/Gift-Script-Ryan-OConnor/dp/B0GWMSRYWJ/" target="_blank" rel="noopener">Gift. Script — the novel →</a>
+  </div>
+</div>
+
+
+<script>
+(function(){
+  var btn = document.getElementById('keynote-play');
+  var modal = document.getElementById('ledger-modal');
+  var closeBtn = document.getElementById('ledger-close');
+  if (!btn || !modal) return;
+  function open(){ modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); }
+  function close(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+  btn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', function(e){ if (e.target === modal) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+})();
+</script>
+
+</body>
+</html>

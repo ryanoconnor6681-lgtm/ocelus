@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maya — Platform Setup Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f4efe6;--warm:#faf6ef;--ink:#1a1710;
+  --ink-70:rgba(26,23,16,0.7);--ink-40:rgba(26,23,16,0.4);
+  --ink-15:rgba(26,23,16,0.15);--amber:#b07830;
+  --amber-pale:#dfc898;--border:rgba(26,23,16,0.11);
+  --green:#2d5228;--green-bg:#eaf3e4;
+  --red:#7a2828;--red-bg:#f5e4e4;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--cream);color:var(--ink);
+  font-family:'EB Garamond',serif;font-size:17px;
+  line-height:1.75;-webkit-font-smoothing:antialiased;
+  max-width:860px;margin:0 auto;padding:0 0 80px;
+}
+header{padding:64px 64px 48px;border-bottom:0.5px solid var(--border);}
+.header-eyebrow{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--ink-40);margin-bottom:16px;display:block;
+}
+h1{font-size:42px;font-weight:400;line-height:1.08;letter-spacing:-0.01em;}
+h1 em{font-style:italic;color:var(--ink-40);}
+.header-sub{
+  margin-top:20px;font-size:16px;color:var(--ink-70);
+  max-width:560px;line-height:1.8;
+}
+
+/* PLATFORM SECTIONS */
+.platform-section{padding:48px 64px;border-bottom:0.5px solid var(--border);}
+.platform-header{
+  display:flex;align-items:center;gap:16px;margin-bottom:32px;
+}
+.platform-badge{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  padding:5px 14px;border-radius:2px;
+}
+.badge-ig{background:#f5e8dc;color:#7a4c20;}
+.badge-x{background:#e8eaf0;color:#2a3060;}
+.badge-sub{background:#eaf3e4;color:#2d5228;}
+.badge-pre{background:#ede9e0;color:#5a5040;}
+.platform-title{font-size:26px;font-weight:400;color:var(--ink);}
+.platform-est{
+  font-family:'DM Mono',monospace;font-size:10px;
+  letter-spacing:0.08em;color:var(--ink-40);
+  margin-left:auto;
+}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:0;}
+.step{
+  display:grid;grid-template-columns:40px 1fr;gap:16px;
+  padding:20px 0;border-bottom:0.5px solid var(--border);
+  align-items:start;
+}
+.step:last-child{border-bottom:none;}
+.step-num{
+  font-family:'DM Mono',monospace;font-size:13px;
+  font-weight:300;color:var(--ink-40);
+  padding-top:2px;
+}
+.step-content h4{
+  font-size:17px;font-weight:400;color:var(--ink);
+  margin-bottom:8px;
+}
+.step-content p{
+  font-size:15px;color:var(--ink-70);line-height:1.8;
+  margin-bottom:8px;
+}
+.step-content p:last-child{margin-bottom:0;}
+.step-content ul{
+  list-style:none;padding:0;margin-top:8px;
+}
+.step-content ul li{
+  font-size:15px;color:var(--ink-70);
+  line-height:1.8;padding-left:18px;position:relative;
+}
+.step-content ul li::before{
+  content:'—';position:absolute;left:0;color:var(--ink-40);
+}
+
+/* COPY BOXES */
+.copy-box{
+  background:var(--warm);
+  border:0.5px solid var(--border);
+  border-left:2px solid var(--amber-pale);
+  padding:14px 16px;margin:12px 0;
+  font-family:'DM Mono',monospace;font-size:13px;
+  letter-spacing:0.04em;color:var(--ink);
+  line-height:1.8;position:relative;
+}
+.copy-box-label{
+  font-size:9px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--ink-40);display:block;margin-bottom:6px;
+}
+.copy-box-text{color:var(--ink);}
+.copy-box-btn{
+  position:absolute;top:10px;right:12px;
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.1em;text-transform:uppercase;
+  background:none;border:0.5px solid var(--border);
+  color:var(--ink-40);padding:3px 10px;
+  cursor:pointer;transition:all .15s;
+}
+.copy-box-btn:hover{border-color:var(--amber);color:var(--amber);}
+
+/* WARNINGS / NOTES */
+.warn{
+  background:var(--red-bg);border-left:2px solid #d9b0b0;
+  padding:12px 16px;margin:12px 0;
+  font-size:14px;color:var(--red);line-height:1.7;
+}
+.warn strong{font-weight:400;}
+.note{
+  background:var(--green-bg);border-left:2px solid #a8c8a0;
+  padding:12px 16px;margin:12px 0;
+  font-size:14px;color:var(--green);line-height:1.7;
+}
+.note strong{font-weight:400;}
+
+/* CHECKLIST */
+.checklist{margin-top:8px;}
+.check-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:10px 0;border-bottom:0.5px solid var(--border);
+  font-size:15px;color:var(--ink-70);
+}
+.check-item:last-child{border-bottom:none;}
+.check-item input[type="checkbox"]{
+  margin-top:4px;flex-shrink:0;
+  width:14px;height:14px;accent-color:var(--amber);
+}
+
+/* TIMELINE TABLE */
+.timeline-table{
+  width:100%;border-collapse:collapse;
+  margin-top:16px;font-size:14px;
+}
+.timeline-table th{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--ink-40);font-weight:400;
+  padding:8px 12px;text-align:left;
+  border-bottom:0.5px solid var(--border);
+}
+.timeline-table td{
+  padding:12px 12px;border-bottom:0.5px solid var(--border);
+  color:var(--ink-70);vertical-align:top;line-height:1.7;
+}
+.timeline-table tr:last-child td{border-bottom:none;}
+.tbl-badge{
+  font-family:'DM Mono',monospace;font-size:9px;
+  letter-spacing:0.08em;text-transform:uppercase;
+  padding:2px 7px;border-radius:1px;display:inline-block;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="header-eyebrow">Maya Singh — Platform Setup</span>
+  <h1>Getting <em>Maya</em> live.</h1>
+  <p class="header-sub">Everything you need to set up Instagram, X, and Substack as Maya — with exact copy, warnings, and the specific decisions that matter for the ARG to work.</p>
+</header>
+
+
+<!-- PRE-SETUP -->
+<section class="platform-section">
+  <div class="platform-header">
+    <span class="platform-badge badge-pre">Before anything</span>
+    <span class="platform-title">What to set up first</span>
+    <span class="platform-est">~15 minutes</span>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <div class="step-content">
+        <h4>Create a dedicated Gmail account for Maya</h4>
+        <p>This email should have zero connection to Ryan O'Connor. Use it only for Maya's accounts. If someone investigates the email, they should find nothing.</p>
+        <div class="copy-box">
+          <span class="copy-box-label">Suggested email</span>
+          <span class="copy-box-text">maya.singh.ops@gmail.com</span>
+          <button class="copy-box-btn" onclick="copyText(this,'maya.singh.ops@gmail.com')">Copy</button>
+        </div>
+        <div class="warn"><strong>Important:</strong> Do not use your existing Google account or any account linked to your real name. Use a private/incognito browser window when creating this account for the first time.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">02</span>
+      <div class="step-content">
+        <h4>Get a secondary phone number for verification</h4>
+        <p>Instagram and X both require phone verification. You need a number that isn't your primary line.</p>
+        <ul>
+          <li><strong>Google Voice</strong> — free, immediate. Go to voice.google.com with your new Maya Gmail. Gets you a US number instantly.</li>
+          <li><strong>TextNow app</strong> — free second number on your phone. Works for SMS verification.</li>
+          <li>Do not use your real number. If someone looks up the account by phone, you want separation.</li>
+        </ul>
+        <div class="note"><strong>Recommended:</strong> Google Voice tied to the Maya Gmail. One ecosystem, clean separation.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">03</span>
+      <div class="step-content">
+        <h4>Decide on Maya's username — check availability now</h4>
+        <p>Pick one and use it consistently across all platforms. Check all three before committing.</p>
+        <ul>
+          <li>@maya.singh — clean, real-feeling, check on IG and X</li>
+          <li>@mayasingh — no dot, more common name style</li>
+          <li>@maya.singh.ops — signals her work, slightly more character-forward</li>
+          <li>@mayaocelus — ties her to the company, which is good for the ARG</li>
+        </ul>
+        <div class="note"><strong>Check availability:</strong> Open Instagram and X in separate tabs. Search the username on each. Claim the same handle on both before proceeding.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- INSTAGRAM -->
+<section class="platform-section">
+  <div class="platform-header">
+    <span class="platform-badge badge-ig">Instagram</span>
+    <span class="platform-title">Setting up Maya's Instagram</span>
+    <span class="platform-est">~20 minutes</span>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <div class="step-content">
+        <h4>Create the account on mobile (not desktop)</h4>
+        <p>Instagram's mobile setup flow is cleaner and less likely to trigger verification friction. Download the app, tap Sign Up, use the Maya Gmail.</p>
+        <ul>
+          <li>Name field: <strong>Maya Singh</strong> — real first/last name format</li>
+          <li>Username: your chosen handle from above</li>
+          <li>Do NOT select "Continue with Facebook" — this links to your real identity</li>
+          <li>Use the Google Voice number for phone verification</li>
+        </ul>
+        <div class="warn"><strong>Do not log in to your personal Instagram on the same device session.</strong> Instagram's algorithm connects accounts that share devices. Use a different browser or log out completely first. Safari Private and Chrome Incognito both work.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">02</span>
+      <div class="step-content">
+        <h4>Set the bio — exact copy</h4>
+        <p>Maya's bio should be almost nothing. It should feel like a real person who doesn't explain themselves.</p>
+        <div class="copy-box">
+          <span class="copy-box-label">Instagram bio — paste this exactly</span>
+          <span class="copy-box-text">ops · simulation systems · bay area.</span>
+          <button class="copy-box-btn" onclick="copyText(this,'ops · simulation systems · bay area.')">Copy</button>
+        </div>
+        <ul>
+          <li>No website link until Week 7 (when the Ledger goes live)</li>
+          <li>No "she/her" or other personal details — keeps it ambiguous</li>
+          <li>The period at the end is intentional — she's precise</li>
+          <li>After Week 7, add the Substack link in the link field</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">03</span>
+      <div class="step-content">
+        <h4>Profile photo — no face</h4>
+        <p>Maya does not show her face on Instagram, at least not in the early weeks. The profile photo should be ambient — something she would photograph.</p>
+        <ul>
+          <li>A close-up of something industrial: a vent, a window catch, a wall texture</li>
+          <li>Light through frosted glass</li>
+          <li>A detail of something warm — wood grain, a plant, a cup on a desk</li>
+          <li>Slightly underexposed. Square crop. No filter or mild film grain.</li>
+        </ul>
+        <div class="note"><strong>Tone reference:</strong> The profile photo should look like something from her world. If it could be an Ocelus ops floor ambient shot, it's right.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">04</span>
+      <div class="step-content">
+        <h4>Account settings — privacy and safety</h4>
+        <ul>
+          <li>Keep account <strong>public</strong> — this is for discovery, not privacy</li>
+          <li>Turn off "Similar account suggestions" — you don't want Instagram suggesting your real account alongside Maya's</li>
+          <li>Turn off "Show activity status" — Maya shouldn't have a visible online presence</li>
+          <li>In Settings → Account → Linked Accounts — make sure nothing is connected</li>
+          <li>Do not sync contacts</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">05</span>
+      <div class="step-content">
+        <h4>First follows — do this before first post</h4>
+        <p>Follow 20–30 accounts in Maya's world. This gives the algorithm context and makes the account feel inhabited before you've posted anything.</p>
+        <ul>
+          <li>Clarkesworld Magazine (@clarkesworldmag)</li>
+          <li>Strange Horizons (@strangehorizons)</li>
+          <li>Tor.com (@tordotcom)</li>
+          <li>3–4 AI ethics / simulation theory accounts</li>
+          <li>3–4 authors who post about process (not fans, authors)</li>
+          <li>2–3 architecture / design accounts — nods to Maya's background</li>
+          <li>Do not follow Ryan O'Connor's accounts or anyone who knows you personally</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">06</span>
+      <div class="step-content">
+        <h4>Post format — how Maya posts</h4>
+        <p>Maya's posts are text-heavy. Instagram will try to push you toward Reels and carousels — ignore this. Single image + caption is her format.</p>
+        <ul>
+          <li>Single photo, slightly underexposed, real places in Bay Area</li>
+          <li>Caption is the content — the photo is ambient, not illustrative</li>
+          <li>No location tags in early weeks</li>
+          <li>No hashtags — ever</li>
+          <li>Post at 7–9am or 7–9pm Bay Area time for organic reach</li>
+        </ul>
+        <div class="note"><strong>On posting from your phone vs. scheduling:</strong> Later.com and Buffer both have free tiers that let you schedule posts. This matters — you'll want to batch-generate posts with the generator and schedule them a week at a time rather than posting on the fly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- X / TWITTER -->
+<section class="platform-section">
+  <div class="platform-header">
+    <span class="platform-badge badge-x">X / Twitter</span>
+    <span class="platform-title">Setting up Maya's X account</span>
+    <span class="platform-est">~10 minutes · launch Week 5</span>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <div class="step-content">
+        <h4>Create the account — same Maya Gmail, same phone</h4>
+        <p>X lets you use the same phone number for multiple accounts. Same email, same Google Voice number.</p>
+        <div class="warn"><strong>Don't create this until Week 5.</strong> The X account should feel like Maya expanded to a second platform organically — not like both were set up the same day.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">02</span>
+      <div class="step-content">
+        <h4>Bio — same as Instagram</h4>
+        <div class="copy-box">
+          <span class="copy-box-label">X bio</span>
+          <span class="copy-box-text">ops · simulation systems · bay area.</span>
+          <button class="copy-box-btn" onclick="copyText(this,'ops · simulation systems · bay area.')">Copy</button>
+        </div>
+        <p>Header image: same ambient style as the Instagram profile photo. Consistent visual world.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">03</span>
+      <div class="step-content">
+        <h4>How Maya posts on X — different format</h4>
+        <p>X is where the AI authorship and simulation theory discourse lives. Maya's posts here are shorter, stranger, more fragmentary. Thread format when a thought needs space.</p>
+        <ul>
+          <li>1–4 sentences max for single posts</li>
+          <li>Thread format for longer thoughts: [1/3], [2/3], [3/3]</li>
+          <li>Weirder, more elliptical than Instagram — X rewards the uncanny</li>
+          <li>Same no-hashtags rule applies</li>
+          <li>Reply to simulation theory and AI discourse posts — this is where discovery happens on X</li>
+        </ul>
+        <div class="note"><strong>The X advantage:</strong> One retweet from someone with 20k followers in the AI discourse can bring 500 real followers. Instagram is slower-burn, X is for spikes. Focus your X energy on comments more than posts.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SUBSTACK -->
+<section class="platform-section">
+  <div class="platform-header">
+    <span class="platform-badge badge-sub">Substack</span>
+    <span class="platform-title">The Ledger — Maya's Substack</span>
+    <span class="platform-est">~15 minutes · launch Week 7</span>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <div class="step-content">
+        <h4>Create the Substack now — set to private until Week 7</h4>
+        <ul>
+          <li>Go to substack.com with the Maya Gmail</li>
+          <li>Publication name: <strong>The Ledger</strong></li>
+          <li>URL: theleadger.substack.com (or ledger-ops or similar if taken)</li>
+          <li>Description: one line, in Maya's voice</li>
+        </ul>
+        <div class="copy-box">
+          <span class="copy-box-label">Substack description</span>
+          <span class="copy-box-text">Field notes. Ops log. Things I keep writing down.</span>
+          <button class="copy-box-btn" onclick="copyText(this,'Field notes. Ops log. Things I keep writing down.')">Copy</button>
+        </div>
+        <p>Set visibility to <strong>private / invite-only</strong> until Week 7. Write 2 entries before going public so the archive doesn't look empty on launch day.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-num">02</span>
+      <div class="step-content">
+        <h4>Ledger entry format</h4>
+        <p>The Ledger is where Maya goes deeper. 200–400 words. Slow. She describes a specific run — the laundromat, A-71 — without explaining what it is. She writes about Eli more directly here than on Instagram. It reads like a private journal that isn't quite private.</p>
+        <ul>
+          <li>No "hello readers" or newsletter conventions — she doesn't know she has an audience</li>
+          <li>Date each entry with a timestamp that implies her ops log: <em>2029.02.14 · 21:40</em></li>
+          <li>The first public entry (Week 7) should be the laundromat. This is the piece that makes people feel something.</li>
+          <li>Link to the Ledger from Instagram bio once it goes public</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- SCHEDULING -->
+<section class="platform-section">
+  <div class="platform-header">
+    <span class="platform-badge badge-pre">Workflow</span>
+    <span class="platform-title">Your weekly posting workflow</span>
+    <span class="platform-est">~1 hour per week</span>
+  </div>
+
+  <p style="margin-bottom:24px;color:var(--ink-70);">The goal is to batch everything so you're not improvising daily. Here's the rhythm that works:</p>
+
+  <table class="timeline-table">
+    <thead>
+      <tr>
+        <th>When</th>
+        <th>What</th>
+        <th>Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="tbl-badge badge-pre" style="background:#ede9e0;">Sunday</span></td>
+        <td>Open the generator. Pick the week phase. Generate 6–9 post options across platforms. Approve 3–4. Schedule them in Later or Buffer for the week ahead.</td>
+        <td>~45 min</td>
+      </tr>
+      <tr>
+        <td><span class="tbl-badge badge-ig" style="background:#f5e8dc;color:#7a4c20;">Daily</span></td>
+        <td>Check Maya's Instagram comments. Reply to anything substantive — in character. This is 5 minutes max. Don't over-engage.</td>
+        <td>~5 min</td>
+      </tr>
+      <tr>
+        <td><span class="tbl-badge badge-x" style="background:#e8eaf0;color:#2a3060;">3x/week</span></td>
+        <td>Comment as Maya on 2–3 posts from target accounts (X or IG). Substantive, in voice. This is the highest-ROI activity in the whole campaign.</td>
+        <td>~10 min</td>
+      </tr>
+      <tr>
+        <td><span class="tbl-badge badge-sub" style="background:#eaf3e4;color:#2d5228;">Bi-weekly</span></td>
+        <td>Write one Ledger entry. Use the generator for a draft prompt, then expand it in Substack. Aim for 300 words.</td>
+        <td>~30 min</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note" style="margin-top:24px;"><strong>Total weekly commitment: ~1 hour.</strong> The rest is the generator doing the work. Your job is voice-checking and approving, not writing from scratch.</div>
+</section>
+
+
+<!-- MASTER CHECKLIST -->
+<section class="platform-section" style="border-bottom:none;">
+  <div class="platform-header">
+    <span class="platform-badge badge-pre">Checklist</span>
+    <span class="platform-title">Everything before Week 1</span>
+  </div>
+
+  <div class="checklist">
+    <label class="check-item"><input type="checkbox"> Maya Gmail created (maya.singh.ops@gmail.com or similar)</label>
+    <label class="check-item"><input type="checkbox"> Google Voice number set up with Maya Gmail</label>
+    <label class="check-item"><input type="checkbox"> Username checked and claimed on Instagram</label>
+    <label class="check-item"><input type="checkbox"> Username checked and claimed on X (can be inactive until Week 5)</label>
+    <label class="check-item"><input type="checkbox"> Instagram account created (mobile, no Facebook connection)</label>
+    <label class="check-item"><input type="checkbox"> Bio set: <em>ops · simulation systems · bay area.</em></label>
+    <label class="check-item"><input type="checkbox"> Profile photo — ambient, no face, matches the world</label>
+    <label class="check-item"><input type="checkbox"> 20–30 accounts followed on Instagram (sci-fi, AI, design)</label>
+    <label class="check-item"><input type="checkbox"> Similar account suggestions turned off in settings</label>
+    <label class="check-item"><input type="checkbox"> Substack created, set to private, "The Ledger" name and description set</label>
+    <label class="check-item"><input type="checkbox"> 2 Ledger entries drafted (not published yet)</label>
+    <label class="check-item"><input type="checkbox"> Later.com or Buffer free account created for scheduling</label>
+    <label class="check-item"><input type="checkbox"> Maya post generator bookmarked and API key entered</label>
+    <label class="check-item"><input type="checkbox"> Week 1–2 posts generated and scheduled</label>
+    <label class="check-item"><input type="checkbox"> Calendar open — Week 1 start date locked in</label>
+  </div>
+</section>
+
+<script>
+function copyText(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  });
+}
+// Persist checkboxes in localStorage
+document.querySelectorAll('input[type="checkbox"]').forEach((cb, i) => {
+  const key = 'setup_check_' + i;
+  cb.checked = localStorage.getItem(key) === '1';
+  cb.addEventListener('change', () => localStorage.setItem(key, cb.checked ? '1' : '0'));
+});
+</script>
+</body>
+</html>
